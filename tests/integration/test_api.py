@@ -156,3 +156,30 @@ def test_api_admission_backpressure_and_cli_batch_bounds(tmp_path):
     with pytest.raises(SystemExit) as bad_purge:
         main(["purge", "--older-than-days", "0", "--db", db])
     assert bad_purge.value.code == 2
+
+
+def test_store_helpers_cli_benchmark_and_exact_batch_boundary(tmp_path):
+    from voxguard.cli import main
+    from voxguard.domain.events import Event
+    from voxguard.persistence.store import demo_database, record_key
+    from voxguard.policies.rules import load_policy
+
+    ev = Event.model_validate(trace("exact-256")[0])
+    assert record_key(ev) == ("sandbox", "exact-256")
+    assert demo_database(tmp_path, load_policy()).parent == tmp_path
+
+    exact = tmp_path / "exact256.jsonl"
+    events = [e for i in range(64) for e in trace(f"exact-{i}")]
+    assert len(events) == 256
+    exact.write_text("\n".join(json.dumps(e) for e in events), encoding="utf-8")
+    out = tmp_path / "exact-out.jsonl"
+    assert main(["audit", str(exact), "--db", str(tmp_path / "e.sqlite"), "--trusted-runtime", "--output", str(out)]) == 0
+    assert len(out.read_text(encoding="utf-8").splitlines()) == 64
+
+    with pytest.raises(SystemExit) as bad_gen:
+        main(["generate", "--count", "0", "--output", str(tmp_path / "bad.jsonl")])
+    assert bad_gen.value.code == 2
+
+    bench_dir = tmp_path / "bench"
+    assert main(["benchmark", "--calls", "2", "--repeats", "1", "--workers", "1", "--output", str(bench_dir)]) == 0
+    assert (bench_dir / "latest.json").is_file()
