@@ -1,0 +1,55 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "logical_cores": 12,
+    "ram_bytes": 12574580736,
+    "workers": 2,
+    "policy_version": "finance-v1",
+    "policy_count": 9
+  },
+  "seed": 17,
+  "run": {
+    "workload": "scale-engine",
+    "mode": "hybrid-engine",
+    "repeat": 1,
+    "calls": 100000,
+    "events": 518300,
+    "seconds": 178.97465519991238,
+    "calls_per_second": 558.73833023062,
+    "events_per_second": 2895.940765585304,
+    "cpu_seconds": 124.453125,
+    "cpu_percent_one_core": 69.53673125448263,
+    "peak_process_rss_bytes": 50888704,
+    "policy_count": 9,
+    "latency_ms": {
+      "p50": 0.6833999650552869,
+      "p95": 4.705199971795082,
+      "p99": 11.681400006636977
+    },
+    "latency_sample_size": 4096,
+    "average_events_per_call": 5.183,
+    "average_utterance_chars": 26.566038863529393,
+    "maximum_utterance_chars": 58,
+    "quality": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "review_rate": 0.25809,
+      "matrix": {
+        "FAIL->FAIL": 40784,
+        "PASS->PASS": 33407,
+        "REVIEW->REVIEW": 25809
+      }
+    },
+    "observed_structured_false_passes": 0,
+    "false_pass_examples": [],
+    "queue": null,
+    "persistence": null,
+    "latency_boundary": "validation through decision in process",
+    "workers": 1
+  }
+}

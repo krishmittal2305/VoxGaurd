@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1720"><title>VoxGuard · Audit console</title><link rel="stylesheet" href="/assets/console.css"><script src="/assets/console.js" defer></script></head>
+<body><a href="#workspace" class="skip">Skip to workspace</a><aside class="rail"><div class="brand"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>VoxGuard</div>
+<div class="rail-body"><div class="group-label">Workspace</div><nav aria-label="Audit workspace">
+<button data-view="overview" aria-current="page">Overview</button><button data-view="calls">Call explorer</button><button data-view="policies">Policy library</button></nav>
+<div class="group-label">Evaluation</div><nav aria-label="Evaluation"><button data-view="lab">Adversarial lab</button><button data-view="bench">Benchmarks</button><button data-view="play">Audit playground</button></nav></div>
+<div class="rail-foot"><span id="connection">Connecting</span><small id="version">Loading policy</small></div></aside>
+<main id="workspace" tabindex="-1"><header><div><span class="kicker">Voice agent safety</span><h1 id="title">Audit overview</h1></div><button id="refresh" class="quiet">Refresh</button></header>
+<p id="notice" role="status" hidden></p><div id="content" aria-live="polite"></div></main>
+<dialog id="detail"><div class="dialog-head"><h2>Call evidence</h2><button id="close" class="quiet">Close</button></div><div id="detail-body"></div></dialog></body></html>

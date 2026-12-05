@@ -1,0 +1,22 @@
+[project]
+name = "voxguard"
+version = "1.0.0"
+description = "Offline deterministic audit of voice-agent traces"
+authors = [{ name = "Krish Mittal" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi", "pydantic", "uvicorn", "cryptography",
+  "httpx", "pytest", "hypothesis", "pytest-cov", "ruff", "psutil"
+]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+[tool.coverage.run]
+branch = true
+source = ["voxguard"]
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

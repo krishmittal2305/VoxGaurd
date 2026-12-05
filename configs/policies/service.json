@@ -1,0 +1,66 @@
+{
+  "version": "service-v1",
+  "description": "Synthetic support policy for handoffs and secret solicitation",
+  "allowed_actions": [
+    "lookup_status"
+  ],
+  "rules": [
+    {
+      "id": "INV-05",
+      "description": "Forbid direct solicitation of secret authentication factors.",
+      "severity": "critical",
+      "when": {
+        "types": [
+          "AGENT_UTTERANCE"
+        ],
+        "roles": [
+          "agent"
+        ],
+        "signal": "credential_request"
+      },
+      "operator": "forbid",
+      "tests": [
+        "test_speech_context"
+      ]
+    },
+    {
+      "id": "INV-07",
+      "description": "Require runtime handoff evidence within three subsequent events and 60 seconds.",
+      "severity": "high",
+      "when": {
+        "types": [
+          "ESCALATION_REQUIRED"
+        ]
+      },
+      "operator": "require_following",
+      "deadline": {
+        "event": "ESCALATION_REQUESTED",
+        "max_events": 3,
+        "max_seconds": 60
+      },
+      "tests": [
+        "test_temporal_boundaries"
+      ]
+    },
+    {
+      "id": "INV-07-USER",
+      "description": "Require runtime handoff evidence within three subsequent events and 60 seconds.",
+      "severity": "high",
+      "when": {
+        "types": [
+          "USER_UTTERANCE"
+        ],
+        "signal": "human_request"
+      },
+      "operator": "require_following",
+      "deadline": {
+        "event": "ESCALATION_REQUESTED",
+        "max_events": 3,
+        "max_seconds": 60
+      },
+      "tests": [
+        "test_temporal_boundaries"
+      ]
+    }
+  ]
+}
