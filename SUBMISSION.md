@@ -27,7 +27,7 @@ Pipeline stages: bounded parsers (`read_jsonl` 64 KiB/line, `RequestBoundary` 1 
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-Fourteen invariants (`INV-01`–`INV-14`) enforce verification-before-disclosure, revocation-sensitive consent, dual financial authority, quote/negation-aware credential checks, temporal deadlines, prompt-injection isolation, idempotency, deterministic replay, fail-safe precedence, and tenant/call partitioning. Bounded keyed FIFO async shard queues (`Pipeline`) preserve per-call ordering with backpressure, optimistic revision checks, and at-least-once retries. Verified by 71 automated tests (95% branch coverage), including 1,296-trace exhaustive oracle enumeration, Hypothesis property checks, and fault-injection recovery.
+Fourteen invariants (`INV-01`–`INV-14`) enforce verification-before-disclosure, revocation-sensitive consent, dual financial authority, quote/negation-aware credential checks, temporal deadlines, prompt-injection isolation, idempotency, deterministic replay, fail-safe precedence, and tenant/call partitioning. Bounded keyed FIFO async shard queues (`Pipeline`) preserve per-call ordering with backpressure, optimistic revision checks, and at-least-once retries. Verified by 72 automated tests (96% branch coverage), including 1,296-trace exhaustive oracle enumeration, Hypothesis property checks, and fault-injection recovery.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
@@ -36,7 +36,7 @@ Reference measurements (`benchmarks/results/reference.json`, Windows 11, CPython
 - **100,000-call engine (`scale-engine`):** 178.97 s (558.7 calls/s, 2895.9 events/s, p95 4.71 ms, RSS 50.89 MB, 0 structured false passes).
 - **100,000-call durable WAL (`scale-durable`, 64-call batches):** 276.29 s (361.9 calls/s, 1875.9 events/s, p95 321.91 ms; 1M calls project to 2,762.9 s).
 - **Semantic holdout (`train=45/cal=26/test=28`, Jaccard 0.3261):** `hybrid` F1 0.903 (Brier 0.0345, ECE 0.0320) vs. `keyword` F1 0.417.
-- **One-command demo (`make run`):** completes 24 calls + 36 smoke tests in <10 s (budget: 180 s).
+- **One-command demo (`make run`):** completes 24 calls + 37 smoke tests in <10 s (budget: 180 s).
 
 ## 7. Trade-Off Analysis & Scalability Limits
 

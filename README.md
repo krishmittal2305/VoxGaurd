@@ -136,7 +136,7 @@ flowchart LR
 
 ### Workflow Commands
 ```sh
-make run        # Setup env, audit 24 sample calls, run 36 smoke tests (<10s)
+make run        # Setup env, audit 24 sample calls, run 37 smoke tests (<10s)
 make test       # Full pytest suite with branch coverage
 make verify     # Full tests + coverage + ruff lint + policy check + SUBMISSION.md word check
 make lint       # Ruff static checks

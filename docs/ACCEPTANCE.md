@@ -8,8 +8,8 @@ Verification results are recorded in the final acceptance table below.
 
 | Gate | Command / Evidence | Measured Result | Status |
 |---|---|---|---|
-| One-command sample workflow | `py -3.12 scripts/bootstrap.py run` | Audited 24 calls (149 events; 9 PASS, 9 FAIL, 6 REVIEW), 36 smoke tests passed (<10 s, <180 s budget) | Verified |
-| Full test suite & branch coverage | `py -3.12 scripts/bootstrap.py verify` (`pytest --cov=voxguard`) | 71 passed, 95% total branch coverage (engine 100%, events 100%, privacy 100%, ingestion 100%, speech 100%, policies 98%, store 98%, pipeline 98%, semantic 97%, api 96%, cli 92%) | Verified |
+| One-command sample workflow | `py -3.12 scripts/bootstrap.py run` | Audited 24 calls (149 events; 9 PASS, 9 FAIL, 6 REVIEW), 37 smoke tests passed (<10 s, <180 s budget) | Verified |
+| Full test suite & branch coverage | `py -3.12 scripts/bootstrap.py verify` (`pytest --cov=voxguard`) | 72 passed, 96% total branch coverage (engine 100%, events 100%, privacy 100%, ingestion 100%, speech 100%, store 99%, policies 98%, pipeline 98%, semantic 97%, api 96%, cli 96%) | Verified |
 | Static lint & JS syntax | `ruff check src scripts tests`; `node --check src/voxguard/web/console.js` | Zero lint errors; valid browser JS syntax | Verified |
 | Declarative policy validation | `python -m voxguard.cli validate-policy` | Validated `finance-v1` (9 rules) and `service-v1` (3 rules) | Verified |
 | Submission length check | Word count check in `verify` | `SUBMISSION.md` = 685 whitespace words / 785 word tokens (<800 limit) | Verified |
