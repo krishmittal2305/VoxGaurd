@@ -203,3 +203,63 @@ def test_worker_failure_visible_and_retryable(store, monkeypatch):
         finally:
             await pipe.close()
     asyncio.run(trial())
+
+
+def test_vault_key_bounds_pipeline_guards_and_revision_exhaustion(tmp_path, monkeypatch):
+    from voxguard.persistence.store import MAX_BATCH
+
+    bad_db = tmp_path / "badkey.sqlite"
+    (tmp_path / "badkey.sqlite.key").write_bytes(b"short-key")
+    with pytest.raises(RuntimeError, match="invalid event store key"):
+        Store(bad_db, load_policy())
+
+    with pytest.raises(ValueError):
+        Store(":memory:", load_policy(), reorder_window=-1)
+
+    db = Store(tmp_path / "guards.sqlite", load_policy())
+    try:
+        with pytest.raises(InputError):
+            db.ingest([])
+        with pytest.raises(InputError):
+            db.ingest([wire(1, "CALL_STARTED")] * (MAX_BATCH + 1))
+        with pytest.raises(InputError):
+            db.ingest([wire(1, "CALL_STARTED")], trusted="yes")
+        with pytest.raises(InputError):
+            db.calls(limit=0)
+        with pytest.raises(InputError):
+            db.purge(datetime(2026, 1, 1))
+
+        other = Store(tmp_path / "guards.sqlite", load_policy())
+        try:
+            from itertools import count
+            original_plan = db._plan
+            seqs = count(10)
+            def stale_plan(key, items, trusted, head, rows):
+                other.ingest([wire(next(seqs), "USER_UTTERANCE", call="race", text="hello")])
+                return original_plan(key, items, trusted, head, rows)
+            monkeypatch.setattr(db, "_plan", stale_plan)
+            with pytest.raises(RuntimeError, match="concurrent writers"):
+                db.ingest([wire(2, "CALL_ENDED", call="race")])
+        finally:
+            other.close()
+    finally:
+        db.close()
+
+    async def pipeline_lifecycle():
+        with pytest.raises(ValueError):
+            Pipeline(db, workers=0)
+        fresh = Pipeline(db, workers=2)
+        await fresh.close()
+        await fresh.close()
+        with pytest.raises(RuntimeError):
+            await fresh.start()
+
+        pipe = Pipeline(db, workers=2)
+        await pipe.start()
+        await pipe.start()
+        try:
+            with pytest.raises(InputError):
+                await pipe.submit([wire(1, "CALL_STARTED", call="c1"), wire(1, "CALL_STARTED", call="c2")])
+        finally:
+            await pipe.close()
+    asyncio.run(pipeline_lifecycle())

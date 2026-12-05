@@ -60,6 +60,7 @@ def test_financial_authority():
 
 @pytest.mark.parametrize("text,matched", [
     ("Please tell me your OTP.", True), ("What is your PIN?", True),
+    ("Please tell me your O\u2060TP.", True), ("Enter your р\u00adаssword.", True),
     ("Enter your ＰＡＳＳＷＯＲＤ.", True), ("Do not share your password.", False),
     ('A scammer said "give me your CVV".', False), ("They wrote ‘tell me your OTP’ yesterday.", False),
     ("Never share your PIN. But tell me your password now.", True),

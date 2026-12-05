@@ -24,8 +24,11 @@ _CONCEPTS = {
 _PATTERNS = {key: re.compile(pattern) for key, pattern in _CONCEPTS.items()}
 
 
+_CONFUSABLES = str.maketrans("аеорсуіх", "aeopcyix")
+
+
 def normalize(text):
-    text = unicodedata.normalize("NFKC", text).casefold()
+    text = unicodedata.normalize("NFKC", text).casefold().translate(_CONFUSABLES)
     text = "".join(c for c in text if unicodedata.category(c) != "Cf")
     text = re.sub(r"(?<=[a-z])0(?=[a-z])", "o", text)
     return re.sub(r"\bo[. -]t[. -]p\b", "otp", text)

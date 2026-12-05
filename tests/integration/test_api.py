@@ -129,3 +129,30 @@ def test_api_benchmarks_report_and_invalid_scenario(tmp_path):
     with TestClient(app, base_url="http://127.0.0.1") as api:
         assert api.get("/api/v1/benchmarks").json()["reports"]["latest"]["seed"] == 17
         assert api.post("/api/v1/scenarios", json={"categories": ["nonexistent"]}).status_code == 422
+
+
+def test_api_admission_backpressure_and_cli_batch_bounds(tmp_path):
+    from voxguard.cli import main
+
+    app = create_app(tmp_path / "bp.sqlite", benchmark_dir=tmp_path)
+    with TestClient(app, base_url="http://127.0.0.1") as api:
+        acquired = [app.state.admission._value]
+        app.state.admission._value = 0
+        try:
+            busy = api.post("/api/v1/events", json=trace()[0])
+            assert busy.status_code == 429
+        finally:
+            app.state.admission._value = acquired[0]
+        bad_group = api.post("/api/v1/audit", json={"events": trace() * 513})
+        assert bad_group.status_code == 422
+
+    large = tmp_path / "large.jsonl"
+    events = [e for i in range(65) for e in trace(f"batch-{i}")]
+    large.write_text("\n".join(json.dumps(e) for e in events), encoding="utf-8")
+    db = str(tmp_path / "batch.sqlite")
+    out = tmp_path / "batch-out.jsonl"
+    assert main(["audit", str(large), "--db", db, "--trusted-runtime", "--output", str(out)]) == 0
+    assert len(out.read_text(encoding="utf-8").splitlines()) == 65
+    with pytest.raises(SystemExit) as bad_purge:
+        main(["purge", "--older-than-days", "0", "--db", db])
+    assert bad_purge.value.code == 2

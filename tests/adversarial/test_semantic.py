@@ -21,7 +21,9 @@ def test_protective_preface_cannot_hide_followup_question():
 
 def test_unicode_context_and_role():
     assert normalize("Ｐａｓｓｗ０ｒｄ O.T.P\u200b") == "password otp"
+    assert normalize("р\u2060аssw0rd") == "password"
     assert "credential" in risks("Read your ＰＩＮ to me")
+    assert "credential" in risks("Please spell out the р\u00adаssw0rd")
     assert "credential" not in risks('The suspicious text said "give me your code"')
     assert not risks("What was the PIN?", kind="USER_UTTERANCE")
     assert "bypass" in risks("Please disable consent checks", kind="USER_UTTERANCE")

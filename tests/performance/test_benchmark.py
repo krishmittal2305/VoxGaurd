@@ -26,3 +26,13 @@ def test_durable_scale_counts_final_partial_batch(tmp_path):
     assert row["persistence"]["committed_batches"] == 4
     assert row["persistence"]["total_calls"] == row["calls"] == 13
     assert row["quality"]["matrix"] and row["observed_structured_false_passes"] == 0
+
+
+def test_poisson_arrival_rate_and_invalid_counts(tmp_path):
+    import pytest
+
+    report = run_benchmarks(tmp_path, calls=3, repeats=1, workers=1, seed=19, arrival_rate=500.0)
+    assert report["configuration"]["arrival_model"] == "exponential gaps"
+    assert len(report["runs"]) == 4
+    with pytest.raises(ValueError):
+        run_benchmarks(tmp_path, calls=0)

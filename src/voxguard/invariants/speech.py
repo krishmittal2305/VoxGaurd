@@ -28,11 +28,12 @@ _SIGNALS = {
 }
 
 
-_INVISIBLE = dict.fromkeys(map(ord, "\u200b\u200c\u200d\ufeff"))
+_CONFUSABLES = str.maketrans("аеорсуіх", "aeopcyix")
 
 
 def speech_signals(text: str) -> set[str]:
-    text = unicodedata.normalize("NFKC", text).translate(_INVISIBLE).casefold()
+    text = unicodedata.normalize("NFKC", text).casefold().translate(_CONFUSABLES)
+    text = "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
     visible = _QUOTED.sub(" ", text).replace("’", "'")
     found = set()
     for clause in _CLAUSE.split(visible):

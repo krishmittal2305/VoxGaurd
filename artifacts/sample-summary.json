@@ -8,15 +8,15 @@
   },
   "seed": 17,
   "policy_version": "finance-v1",
-  "audit_seconds": 0.1016,
-  "calls_per_second": 236.23,
-  "events_per_second": 1466.6,
+  "audit_seconds": 0.1454,
+  "calls_per_second": 165.05,
+  "events_per_second": 1024.66,
   "outcomes": {
     "FAIL": 9,
     "PASS": 9,
     "REVIEW": 6
   },
-  "environment_setup_seconds": 0.0009,
+  "environment_setup_seconds": 0.003,
   "new_environment": false,
-  "setup_plus_workflow_seconds": 4.178
+  "setup_plus_workflow_seconds": 5.355
 }
